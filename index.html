@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impostor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Word <span class="accent">Impostor</span></h1>
+  </header>
+
+  <main id="main">
+    <section id="lobby-panel">
+      <h2>Join a table</h2>
+      <p class="setup-note">
+        No server required — this uses WebRTC to connect players directly to each other, the same way as the
+        blackjack sim. One player creates a table and shares the room code; everyone else joins with that code.
+        Every round, everyone gets the same word except one random impostor, who gets a different (related) word.
+        If the table creator closes their tab, the table ends.
+      </p>
+      <div class="setup-grid">
+        <label>Your name
+          <input type="text" id="player-name" maxlength="16" placeholder="Player">
+        </label>
+        <label>Room code
+          <input type="text" id="room-code-input" maxlength="12" placeholder="e.g. 482913 — type your own or leave blank">
+        </label>
+      </div>
+      <div class="setup-actions">
+        <button id="create-btn">Create Table</button>
+        <button id="join-btn">Join Table</button>
+      </div>
+      <p class="log-note">To create with your own code, type it above before hitting "Create Table" — leave it blank and one is generated for you. To join, enter the exact code the host is using.</p>
+      <p id="lobby-status" class="log-note"></p>
+    </section>
+
+    <section id="table-wrap" class="hidden">
+      <div class="room-banner">
+        <span>Room code: <strong id="room-code-display"></strong></span>
+        <button id="copy-code-btn">Copy</button>
+        <span id="connection-status" class="connection-status"></span>
+        <button id="leave-btn">Leave Table</button>
+      </div>
+
+      <section id="player-list-wrap">
+        <h2>Players</h2>
+        <ul id="player-list"></ul>
+      </section>
+
+      <section id="round-area" class="hidden">
+        <span id="round-label"></span>
+        <div id="word-card">
+          <div id="word-card-inner">
+            <div id="word-card-back">Tap to reveal</div>
+            <div id="word-card-front"><span id="word-text"></span></div>
+          </div>
+        </div>
+        <p class="log-note">Don't let anyone else see this. Figure out who doesn't match.</p>
+      </section>
+
+      <button id="host-start-btn" class="hidden">Start Round</button>
+      <p id="waiting-note" class="log-note hidden"></p>
+    </section>
+  </main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
