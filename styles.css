@@ -181,7 +181,15 @@ button:hover { background: #ecd184; }
   color: #1a1a1a;
   font-weight: 700;
   font-size: 22px;
+  text-align: center;
+  padding: 0 16px;
   transform: rotateY(180deg);
+}
+
+#word-card.impostor-card #word-card-front {
+  background: var(--danger);
+  color: var(--text);
+  font-size: 18px;
 }
 
 #host-start-btn {

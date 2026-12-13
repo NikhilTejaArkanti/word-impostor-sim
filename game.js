@@ -23,6 +23,7 @@ function hostInit(name) {
     round: 0,
     phase: 'lobby', // lobby | round-active
     players: [{ id: selfId, name }],
+    usedWords: [],
   };
 }
 
@@ -43,11 +44,13 @@ function hostStartRound() {
   game.round += 1;
   game.phase = 'round-active';
 
-  const [commonWord, impostorWord] = pickRoundWords();
+  const commonWord = pickRoundWord(game.usedWords);
+  game.usedWords.push(commonWord);
+  if (game.usedWords.length >= WORDS.length) game.usedWords = [];
   const impostor = game.players[Math.floor(Math.random() * game.players.length)];
 
   game.players.forEach((p) => {
-    const word = p.id === impostor.id ? impostorWord : commonWord;
+    const word = p.id === impostor.id ? null : commonWord;
     if (p.id === selfId) {
       myWord = word;
     } else if (connections[p.id]) {
@@ -188,7 +191,9 @@ function renderLobby(state) {
 }
 
 function renderRound() {
-  document.getElementById('word-text').textContent = myWord || '';
+  const isImpostor = myWord === null;
+  document.getElementById('word-text').textContent = isImpostor ? "You're the IMPOSTOR" : myWord;
+  document.getElementById('word-card').classList.toggle('impostor-card', isImpostor);
   document.getElementById('word-card').classList.remove('revealed');
   document.getElementById('round-area').classList.remove('hidden');
 }
